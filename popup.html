@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <h1>Figma Link Copier</h1>
+      <button class="icon-btn" id="settingsBtn" title="Settings">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6.5 1L6.9 2.7C6.3 3 5.8 3.3 5.3 3.7L3.6 3.2L2.1 5.8L3.4 7C3.4 7.3 3.3 7.7 3.3 8C3.3 8.3 3.4 8.7 3.4 9L2.1 10.2L3.6 12.8L5.3 12.3C5.8 12.7 6.3 13 6.9 13.3L7.3 15H10.3L10.7 13.3C11.3 13 11.8 12.7 12.3 12.3L14 12.8L15.5 10.2L14.2 9C14.2 8.7 14.3 8.3 14.3 8C14.3 7.7 14.2 7.3 14.2 7L15.5 5.8L14 3.2L12.3 3.7C11.8 3.3 11.3 3 10.7 2.7L10.3 1H7.3L6.5 1Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          <circle cx="8.8" cy="8" r="2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+        </svg>
+      </button>
+    </div>
+    <p class="subtitle" id="fileInfo">Detecting Figma file…</p>
+  </div>
+
+  <!-- States -->
+  <div class="state" id="notFigmaState" style="display:none">
+    <div class="empty-icon">🔗</div>
+    <p class="empty-text">Open a Figma file in your browser to get started.</p>
+  </div>
+
+  <div class="state" id="noTokenState" style="display:none">
+    <div class="empty-icon">🔑</div>
+    <p class="empty-text">Personal Access Token is required.</p>
+    <button class="btn btn-secondary" id="goSettingsBtn">Open Settings</button>
+  </div>
+
+  <div class="state" id="loadingState" style="display:none">
+    <div class="spinner"></div>
+    <p class="empty-text">Loading frames…</p>
+  </div>
+
+  <div class="state" id="errorState" style="display:none">
+    <div class="empty-icon">⚠️</div>
+    <p class="empty-text" id="errorMessage">Something went wrong.</p>
+    <button class="btn btn-secondary" id="retryBtn">Retry</button>
+  </div>
+
+  <div class="state" id="emptyState" style="display:none">
+    <div class="empty-icon">📭</div>
+    <p class="empty-text">No frames found on this page.</p>
+  </div>
+
+  <!-- Main content -->
+  <div id="mainContent" style="display:none">
+    <!-- Page selector -->
+    <div class="page-selector">
+      <label for="pageSelect">Page</label>
+      <select id="pageSelect"></select>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <line x1="10.8" y1="10.8" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search frames…" spellcheck="false" />
+      <button class="search-clear" id="searchClear" style="display:none" title="Clear search">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <line x1="3" y1="3" x2="9" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="9" y1="3" x2="3" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <label class="checkbox-label">
+          <input type="checkbox" id="selectAll" />
+          <span class="checkmark"></span>
+          <span id="selectionCount">0 selected</span>
+        </label>
+      </div>
+      <div class="toolbar-right">
+        <select id="formatSelect" title="Copy format">
+          <option value="plain">Plain URLs</option>
+          <option value="named">Named URLs</option>
+          <option value="markdown">Markdown</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Frame list -->
+    <div class="frame-list" id="frameList"></div>
+
+    <!-- Copy button -->
+    <div class="footer">
+      <button class="btn btn-primary" id="copyBtn" disabled>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <path d="M3 11V3C3 2.4 3.4 2 4 2H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        Copy Links
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
